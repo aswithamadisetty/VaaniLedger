@@ -33,12 +33,7 @@ load_dotenv()
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
-
-if not app.config["SECRET_KEY"]:
-    raise RuntimeError(
-        "SECRET_KEY is missing. Create a .env file and add a SECRET_KEY."
-    )
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY") or os.urandom(32).hex()
 
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
