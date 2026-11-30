@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaani Ledger</title>
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-theme="green">
+
+    <!-- HEADER -->
+    <header class="app-header">
+
+        <div class="brand">
+            <div class="brand-icon">V</div>
+            <div>
+                <h1>Vaani Ledger</h1>
+                <p>Your shop speaks. Your business understands.</p>
+            </div>
+        </div>
+
+        <div class="header-right-area">
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                Voice-first business assistant
+            </div>
+
+            <!-- PROFILE MENU -->
+            <div class="profile-wrapper">
+
+                <button
+                    type="button"
+                    id="profile-button"
+                    class="profile-button"
+                    aria-label="Open profile menu"
+                    aria-expanded="false"
+                    aria-controls="profile-menu">
+
+                    <span class="profile-avatar">
+                        {{ user_name[0]|upper if user_name else 'U' }}
+                    </span>
+                </button>
+
+                <div id="profile-menu" class="profile-menu" hidden>
+
+                    <div class="profile-menu-header">
+                        <div class="profile-avatar profile-avatar-large">
+                            {{ user_name[0]|upper if user_name else 'U' }}
+                        </div>
+
+                        <div class="profile-user-info">
+                            <strong>{{ user_name }}</strong>
+                            <span>{{ shop_name }}</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-menu-divider"></div>
+
+                    <button type="button" class="profile-menu-item" id="account-settings-button">
+                        <span class="menu-item-icon">👤</span>
+                        <span>Account details</span>
+                    </button>
+
+                    <button type="button" class="profile-menu-item" id="language-settings-button">
+                        <span class="menu-item-icon">🌐</span>
+                        <span>Language preferences</span>
+                    </button>
+
+                    <button type="button" class="profile-menu-item" id="voice-settings-button">
+                        <span class="menu-item-icon">🎙️</span>
+                        <span>Voice settings</span>
+                    </button>
+
+                    <button type="button" class="profile-menu-item" id="appearance-settings-button">
+                        <span class="menu-item-icon">🎨</span>
+                        <span>Appearance</span>
+                    </button>
+
+                    <div class="profile-menu-divider"></div>
+
+                    <form action="{{ url_for('logout') }}" method="POST" id="logout-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <button type="submit" class="profile-menu-item logout-menu-item">
+                            <span class="menu-item-icon">🚪</span>
+                            <span>Log out</span>
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+        <button class="nav-btn active" data-tab="voice">Voice Assistant</button>
+        <button class="nav-btn" data-tab="history">History</button>
+        <button class="nav-btn" data-tab="records">Records</button>
+    </nav>
+
+    <!-- THEME SELECTOR -->
+    <div class="theme-studio">
+        <span class="theme-label">Theme</span>
+
+        <button class="theme-btn active" data-theme="green" title="Green theme"></button>
+        <button class="theme-btn" data-theme="blue" title="Blue theme"></button>
+        <button class="theme-btn" data-theme="orange" title="Orange theme"></button>
+        <button class="theme-btn" data-theme="purple" title="Purple theme"></button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- VOICE ASSISTANT -->
+        <section id="voice-tab" class="tab-section active">
+
+            <div class="welcome-section">
+                <h2>Namaste, {{ user_name }}! 👋</h2>
+                <p>How can I help your business today?</p>
+            </div>
+
+            <div class="voice-card">
+
+                <div id="voice-status" class="voice-status">
+                    Ready to listen
+                </div>
+
+                <button id="mic-button" class="mic-button" type="button"
+                        aria-label="Start voice recording">
+                    <span id="mic-icon" class="mic-icon">🎙️</span>
+                </button>
+
+                <p id="mic-instruction">Tap the microphone and speak naturally.</p>
+
+                <div id="voice-result" class="voice-result" aria-live="polite">
+                    Your conversation will appear here.
+                </div>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+
+                <div class="quick-action-grid">
+
+                    <button class="quick-action" data-action="sale" type="button">
+                        <span>🛍️</span>
+                        <span>Record Sale</span>
+                    </button>
+
+                    <button class="quick-action" data-action="payment" type="button">
+                        <span>💰</span>
+                        <span>Record Payment</span>
+                    </button>
+
+                    <button class="quick-action" data-action="credit" type="button">
+                        <span>👤</span>
+                        <span>Customer Credit</span>
+                    </button>
+
+                    <button class="quick-action" data-action="stock" type="button">
+                        <span>📦</span>
+                        <span>Check Stock</span>
+                    </button>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- HISTORY -->
+        <section id="history-tab" class="tab-section">
+
+            <div class="section-heading">
+                <h2>Activity History</h2>
+                <p>Your recent activity will appear here.</p>
+            </div>
+
+            <div id="history-list" class="history-list">
+                <p class="empty-message">No activity to display yet.</p>
+            </div>
+
+        </section>
+
+        <!-- RECORDS -->
+        <section id="records-tab" class="tab-section">
+
+            <div class="section-heading">
+                <h2>Business Records</h2>
+                <p>Your business summary.</p>
+            </div>
+
+            <div class="records-grid">
+
+                <div class="record-card">
+                    <h3>Total Sales</h3>
+                    <p id="total-sales">₹0</p>
+                </div>
+
+                <div class="record-card">
+                    <h3>Total Payments</h3>
+                    <p id="total-payments">₹0</p>
+                </div>
+
+                <div class="record-card">
+                    <h3>Total Credit</h3>
+                    <p id="total-credit">₹0</p>
+                </div>
+
+            </div>
+            <div class="records-filters" id="records-filters">
+
+    <div class="filter-search">
+        <input
+            type="text"
+            id="records-search"
+            placeholder="Search item, customer, or description..."
+        >
+    </div>
+
+    <div class="filter-row">
+
+        <select id="records-type-filter">
+            <option value="all">All Transaction Types</option>
+            <option value="sale">Cash Sale</option>
+            <option value="credit_sale">Credit Sale</option>
+            <option value="payment_received">Payment Received</option>
+            <option value="expense">Expense</option>
+            <option value="stock_purchase">Stock Purchase</option>
+            <option value="stock_adjustment">Stock Adjustment</option>
+        </select>
+
+        <label class="date-filter">
+            From
+            <input type="date" id="records-date-from">
+        </label>
+
+        <label class="date-filter">
+            To
+            <input type="date" id="records-date-to">
+        </label>
+
+        <button type="button" id="clear-records-filters">
+            Clear Filters
+        </button>
+
+    </div>
+
+</div>
+            <div id="records-list" class="records-list">
+                <p class="empty-message">Your transaction records will appear here.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <p>Vaani Ledger · Built for Bharat 🇮🇳</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

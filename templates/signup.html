@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Vaani Ledger</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #f3f7f1;
+            font-family: Arial, sans-serif;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 470px;
+            padding: 36px;
+            border-radius: 24px;
+            background: #ffffff;
+            box-shadow: 0 12px 45px rgba(25, 70, 40, 0.09);
+        }
+
+        .auth-logo {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 16px;
+            border-radius: 18px;
+            background: #1e8e50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .auth-brand {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .auth-brand h1 {
+            font-size: 27px;
+            margin: 0 0 8px;
+            color: #173b28;
+        }
+
+        .auth-brand p {
+            color: #718078;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .auth-heading {
+            font-size: 22px;
+            color: #243c2d;
+            margin-bottom: 8px;
+        }
+
+        .auth-subtitle {
+            color: #758178;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .auth-form-group {
+            margin-bottom: 17px;
+        }
+
+        .auth-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #35493c;
+        }
+
+        .auth-form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce5dd;
+            border-radius: 11px;
+            outline: none;
+            font-size: 15px;
+            box-sizing: border-box;
+            background: #fbfdfb;
+        }
+
+        .auth-form-group input:focus {
+            border-color: #299653;
+            box-shadow: 0 0 0 3px rgba(41, 150, 83, 0.10);
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            border: none;
+            border-radius: 12px;
+            background: #218b4d;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .auth-button:hover {
+            background: #176f3b;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #758078;
+        }
+
+        .auth-footer a {
+            color: #218b4d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-message {
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #edf8ef;
+            color: #286a3d;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .password-hint {
+            font-size: 12px;
+            color: #7b867e;
+            margin-top: 7px;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 26px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">
+            <div class="auth-logo">V</div>
+            <h1>Vaani Ledger</h1>
+            <p>Your shop speaks. Your business understands.</p>
+        </div>
+
+        <h2 class="auth-heading">Create your account ✨</h2>
+        <p class="auth-subtitle">Let's get your business started.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="auth-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('signup') }}">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="auth-form-group">
+                <label for="full_name">Your full name</label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Enter your name"
+                    required
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="auth-form-group">
+                <label for="shop_name">Shop / Business name</label>
+                <input
+                    type="text"
+                    id="shop_name"
+                    name="shop_name"
+                    placeholder="e.g., Lakshmi Kirana Store"
+                    required
+                    autocomplete="organization"
+                >
+            </div>
+
+            <div class="auth-form-group">
+                <label for="email">Email address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="auth-form-group">
+                <label for="password">Create password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                    minlength="8"
+                    autocomplete="new-password"
+                >
+                <div class="password-hint">Password must contain at least 8 characters.</div>
+            </div>
+
+            <div class="auth-form-group">
+                <label for="confirm_password">Confirm password</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="Re-enter your password"
+                    required
+                    minlength="8"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <button type="submit" class="auth-button">Create My Account</button>
+
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
