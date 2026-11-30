@@ -1,0 +1,11 @@
+
+services:
+  vaaniledger:
+    build: .
+    container_name: vaaniledger
+    ports:
+      - "3000:3000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+    restart: unless-stopped
